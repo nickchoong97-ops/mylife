@@ -1,0 +1,12 @@
+MyLife V0.4.2 — 安装说明
+1. 在旧版 Export backup，保留 JSON，不要上传 GitHub。
+2. https://aistudio.google.com/apikey 创建免费项目 API key；不要启用付费 billing。确认 gemini-2.5-flash-lite 可用。
+3. https://dash.cloudflare.com/ 注册 Free，Workers & Pages → Create → Worker → Deploy。Edit code，将 worker.js 全部内容替换默认代码，Deploy。
+4. Worker Settings → Variables and Secrets，添加两个 Secret：GEMINI_API_KEY（Google key），ACCESS_TOKEN（密码管理器生成至少32字符随机密码）。保存并部署。可选 GEMINI_MODEL 设置支持免费图片输入的模型。不要把秘密放入 GitHub。
+5. 仅上传 site 内三个文件到原 mylife GitHub 根目录，Commit，等待 Pages 部署完成。不要上传备份。
+6. iPhone 关闭重开 MyLife；Settings → AI Scanner settings，输入 Worker HTTPS 根网址（https://xxx.workers.dev）及 ACCESS_TOKEN，Save AI settings。
+7. Health → Daily nutrition → 拍照 → Analyze photo with AI → 同意发送照片 → 检查估算，调整 Portion 并 Apply portion → Log meal。
+8. 检查 Home 和历史记录。旧数据使用原 localStorage key；AI 设置独立保存，不包含在备份内。
+错误：401 检查 token；403 检查 GitHub 域名；429 免费额度用尽，稍后重试或手动记录；502 检查 Google key 和模型可用性。不要开启付费以绕过额度。
+安全：仅发送压缩照片，不发送财务或其他记录。免费 Gemini 数据可能用于改善产品。访问 token 保存在本机浏览器，不能防御设备被入侵或同源恶意脚本；泄露时在 Worker 更换。CORS 不是认证，Worker 另验证 token。未配置独立速率限制，依赖免费服务额度；不要公开 token。照片估算并非精确测量。
+回退：重新上传 V0.4.1 的三个文件；先备份，必要时恢复。新版新增 carbs/fat 字段旧版不显示。
